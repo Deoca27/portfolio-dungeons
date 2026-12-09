@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+  <title>Portfolio Dungeons</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <canvas id="gl"></canvas>
+  <div id="vig"></div>
+  <div id="hurtFx"></div>
+  <div id="labels"></div>
+
+  <!-- HUD -->
+  <div id="hud">
+    <div id="quest" class="box">
+      <h4>MISI UTAMA</h4>
+      <p id="qsub"></p>
+      <ul id="qlist"></ul>
+    </div>
+    <div id="topbtn">
+      <button class="box" id="bJ">📖 Jurnal [J]</button>
+      <button class="box" id="bP">⏸ [Esc]</button>
+    </div>
+    <div id="tr">
+      <canvas id="mini" width="150" height="150"></canvas><br>
+      <div id="emer" class="box">◆ <span id="emN">0</span></div>
+    </div>
+    <div id="bossBar">
+      <span>☠ SANG PENJAGA PORTOFOLIO</span>
+      <div><i id="bossF"></i></div>
+    </div>
+    <div id="toastEl" class="box"></div>
+    <div id="promptEl" class="box"></div>
+    <div id="bar">
+      <div class="slot box" id="sAtk"><em>⚔️</em><small>LMB</small><u></u></div>
+      <div class="slot box" id="sBow"><em>🏹</em><small>RMB</small><b id="arN">30</b><u></u></div>
+      <div id="heartW"><canvas id="heart" width="11" height="10"></canvas><span id="hpT">100</span></div>
+      <div class="slot box" id="sRoll"><em>💨</em><small>SPACE</small><u></u></div>
+      <div class="slot box" id="sPot"><em>🧪</em><small>Q</small><u></u></div>
+      <div class="slot box" id="sArt"><em>✴️</em><small>R</small><u></u></div>
+    </div>
+    <div id="xp"><i id="xpF"></i><span id="lvT">LEVEL 1</span></div>
+  </div>
+
+  <!-- Kontrol Sentuh -->
+  <div id="touch">
+    <div id="joyZ"><i id="joyK"></i></div>
+    <div id="tbtn">
+      <button data-a="use">✋</button>
+      <button data-a="pot">🧪</button>
+      <button data-a="art">✴️</button>
+      <button data-a="roll">💨</button>
+      <button data-a="bow">🏹</button>
+      <button data-a="atk">⚔️</button>
+    </div>
+  </div>
+
+  <!-- Menu Utama -->
+  <div id="menuOv" class="ov" style="display:flex">
+    <div class="box mbox">
+      <div class="logo"><span>PORTFOLIO</span><b>DUNGEONS</b></div>
+      <div class="who"><b id="whoN"></b><span id="whoR"></span></div>
+      <button class="btn pri" id="bPlay">▶ Mulai Petualangan</button>
+      <div class="diff">
+        <span>Kesulitan:</span>
+        <button data-d="0">Damai</button>
+        <button data-d="1" class="on">Normal</button>
+        <button data-d="2">Sulit</button>
+      </div>
+      <button class="btn" id="bView">📖 Lihat Portofolio Langsung</button>
+      <button class="btn" id="bHelp">🎮 Cara Bermain</button>
+      <div class="ext-links">
+        <a class="btn yt" id="bYt" href="#" target="_blank" rel="noopener">▶ YouTube Channel</a>
+        <a class="btn web" id="bWeb" href="#" target="_blank" rel="noopener">🌐 Web Portofolio</a>
+      </div>
+      <div class="foot">Jelajahi pulau, kalahkan monster, dan temukan 6 altar portofolio.</div>
+    </div>
+  </div>
+
+  <!-- Cara Bermain -->
+  <div id="helpOv" class="ov">
+    <div class="box mbox">
+      <h2>Cara Bermain</h2>
+      <table class="keys">
+        <tr><td><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></td><td>Bergerak</td></tr>
+        <tr><td><kbd>Klik Kiri</kbd></td><td>Serang pedang ke arah kursor (kombo 3 pukulan)</td></tr>
+        <tr><td><kbd>Klik Kanan</kbd></td><td>Tembak panah</td></tr>
+        <tr><td><kbd>Space</kbd></td><td>Berguling / menghindar (kebal sesaat)</td></tr>
+        <tr><td><kbd>Q</kbd></td><td>Ramuan penyembuh</td></tr>
+        <tr><td><kbd>R</kbd></td><td>Artefak: Gelombang Kejut</td></tr>
+        <tr><td><kbd>E</kbd></td><td>Baca altar portofolio / buka peti</td></tr>
+        <tr><td><kbd>J</kbd></td><td>Jurnal (halaman yang sudah ditemukan)</td></tr>
+        <tr><td><kbd>Scroll</kbd></td><td>Zoom kamera</td></tr>
+      </table>
+      <button class="btn" id="bHelpX">Tutup</button>
+    </div>
+  </div>
+
+  <!-- Jeda -->
+  <div id="pauseOv" class="ov">
+    <div class="box mbox">
+      <h2>Jeda</h2>
+      <button class="btn pri" id="bResume">Lanjutkan</button>
+      <button class="btn" id="bPJ">📖 Jurnal Portofolio</button>
+      <button class="btn" id="bPH">🎮 Cara Bermain</button>
+      <button class="btn" id="bPMenu">Menu Utama</button>
+    </div>
+  </div>
+
+  <!-- Game Over -->
+  <div id="deadOv" class="ov" style="background:rgba(60,0,0,.5)">
+    <div class="box mbox">
+      <div class="big" style="color:#ff5a4a">KAMU TUMBANG</div>
+      <p style="margin-bottom:12px">Tenang, petualang sejati selalu bangkit lagi.</p>
+      <button class="btn pri" id="bRespawn">Bangkit di Perkemahan</button>
+    </div>
+  </div>
+
+  <!-- Menang -->
+  <div id="winOv" class="ov">
+    <div class="box mbox">
+      <div class="big" style="color:#ffd23e">MISI SELESAI!</div>
+      <p>Semua halaman portofolio berhasil dikumpulkan. Terima kasih sudah menjelajah!</p>
+      <p id="winStat" style="margin:12px 0;color:#8fd3ff;font-weight:bold"></p>
+      <button class="btn pri" id="bWinView">📖 Baca Portofolio Lengkap</button>
+      <button class="btn" id="bWinCont">Lanjut Menjelajah</button>
+      <button class="btn" id="bWinMenu">Menu Utama</button>
+    </div>
+  </div>
+
+  <!-- Panel Konten Portofolio -->
+  <div id="panelOv" class="ov">
+    <div class="box pbox">
+      <div class="phead"><span id="pTitle"></span><button id="pClose">✕</button></div>
+      <div class="pbody">
+        <div id="tabs"></div>
+        <div id="pcont"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Skrip Modular -->
+  <script src="js/portfolio.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/world.js"></script>
+  <script src="js/models.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/ui.js"></script>
+</body>
+</html>
