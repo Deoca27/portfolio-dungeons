@@ -18,7 +18,7 @@ const EXTERNAL_LINKS = {
 
 const PORTFOLIO = {
   name: 'Deo Cahyo Anggoro',
-  role: 'Full Stack Developer • Conten Creator',
+  role: 'Full Stack Developer • Content Creator',
   about: {
     text: [
       'Halo! Saya Deo Cahyo Anggoro, lulusan Informatika (Cumlaude) yang senang membangun pengalaman web interaktif.',
@@ -28,7 +28,7 @@ const PORTFOLIO = {
       ['📍 Lokasi', 'Indonesia'],
       ['🎓 Pendidikan', 'S1 Informatika (Cumlaude)'],
       ['💼 Peran', 'Full Stack Developer'],
-      ['🎮 Minat', 'Web Dev, Game Dev, IoT, Conten Creator']
+      ['🎮 Minat', 'Web Dev, Game Dev, IoT, Content Creator']
     ]
   },
   experience: [
@@ -55,7 +55,7 @@ const PORTFOLIO = {
     {
       role: 'JEC WEBSITE REVAMP (Jakarta Eye Center) | Software Quality Assurance',
       company: 'Jakarta Eye Center',
-      period: 'January, 2025 - March, 2025"',
+      period: 'January, 2025 - March, 2025',
       desc:  `- Conducted manual testing to validate website functionality and user interface. 
             <br> - Verified feature implementation against project requirements.
             <br> - Recorded testing findings in Microsoft Excel and communicated issues to the development team.`
@@ -120,7 +120,7 @@ const PORTFOLIO = {
     { name: 'IoT & ESP32', level: 78 }
   ],
   contact: [
-    { label: 'YouTube', value: 'Kuradea DCA', link: 'https://www.youtube.com/@KuradeaDCA' },,
+    { label: 'YouTube', value: 'Kuradea DCA', link: 'https://www.youtube.com/@KuradeaDCA' },
     { label: 'Instagram', value: 'deo.ca_', link: 'https://www.instagram.com/deo.ca_' },
     { label: 'Portfolio Web', value: 'deoca27.github.io/portofolio', link: 'https://deoca27.github.io/portofolio/' },
     { label: 'GitHub', value: 'deoca27', link: 'https://github.com/deoca27' },
