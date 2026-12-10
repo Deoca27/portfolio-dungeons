@@ -70,9 +70,9 @@ const PORTFOLIO = {
       link: '#'
     },
     {
-      name: 'campus project',
-      tech: '-',
-      desc: '-',
+      name: 'Other Projects',
+      tech: '',
+      desc: 'a collection of my projects',
       link: 'https://deoca27.github.io/portofolio/#projects'
     },
   ],
