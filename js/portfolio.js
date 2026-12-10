@@ -28,7 +28,7 @@ const PORTFOLIO = {
       ['📍 Lokasi', 'Indonesia'],
       ['🎓 Pendidikan', 'S1 Informatika (Cumlaude)'],
       ['💼 Peran', 'Full Stack Developer'],
-      ['🎮 Minat', 'Web Dev, IoT/ESP32, Game Dev, Conten Creator']
+      ['🎮 Minat', 'Web Dev, Game Dev, IoT, Conten Creator']
     ]
   },
   experience: [
